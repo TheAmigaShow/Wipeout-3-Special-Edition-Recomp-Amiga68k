@@ -1,0 +1,217 @@
+
+  ##   ##   ##   ############   ############   ############   ############
+  ##:  ##:  ##:  ##::::::::##:   :::::::::##:  ##:::::::::::  ##:::::::###:
+  ##:  ##:  ##:  ##:       ##:  ############:  ############   ##:    ###:::
+  ##:  ##:  ##:  ##:       ##:   :::::::::##:   :::::::::##:  ##:  ###:::
+  ##:  ##:  ##:  ##:       ##:            ##:            ##:  ##:###:::
+  ############:  ############:  ############:  ############:  ############
+   ::::::::::::   ::::::::::::   ::::::::::::   ::::::::::::   ::::::::::::
+
+  ------------------ -------- ----- --- -- -  -   -    -
+             WipEout 3 Special Edition for fast Amigas with RTG
+                     -    -   -  - -- --- ----- -------- ------------------
+
+   silverstreak + claude  //  milestone 2, test version 20  //  dec 2026
+
+W3 holds the game's own code, turned into 68k code, so it can't be given away.
+Everyone builds it from their own disc. Please don't pass this drawer on.
+
+
+----------------------------------------------------------------- QUICK START
+
+1. Copy the WO3SE drawer to your hard disk.
+2. Put your disc image in the same drawer as W3: a BIN/CUE of the European
+   disc (SCES-02845), the .cue and its .bin. A plain .iso won't do, as it has
+   no music or movie sound.
+3. Double-click W3. Esc quits.
+
+Coming from an earlier version? Move W3-card1.mcd (your saves) and
+W3-settings.txt across too.
+
+
+-------------------------------------------------------------------- YOU NEED
+
+  - A PiStorm or something as quick. See SPEED.
+  - Kickstart 3.0 or later.
+  - Picasso96 or CyberGraphX, with a 16-bit screen mode of the right size.
+  - AHI 4 or later for the sound. W3 uses Unit 0 of the AHI prefs.
+  - About 30 MB of free Fast RAM, or 34 MB for HIGH and larger.
+
+No FPU is needed.
+
+
+---------------------------------------------------------- SETTINGS: THE ICON
+
+Click W3 once and choose Icons / Information. Each line below is a tooltype.
+Lines in brackets are switched off.
+
+  SCREEN=HIGH      Which picture, see SCREENS. Without it: NORMAL.
+  RATE=30          25, 30 or MAX, see FRAME RATE.
+  PLAYERS=TWO      TWO or PADS, see TWO PLAYERS.
+  SOUND=AMIGUS     Effects on an AmiGUS card, see SOUND.
+  TEST             Plays itself for a minute, then shows how fast it ran.
+
+If something is wrong, W3 opens a window that says what.
+
+
+--------------------------------------------------------- SETTINGS: THE SHELL
+
+    cd <the WO3SE drawer>
+    protect W3 +e          (once, if it says "not executable")
+    W3 HIGH 30             (the words in any order)
+    W3 TEST HIGH MAX
+
+W3 doesn't read the icon when it is started from a Shell. When it quits, it
+prints the screen it used, the pictures a second and any gaps in the sound.
+
+
+--------------------------------------------------------------------- SCREENS
+
+  LOW      The game draws 320x256, shown dot for dot. The lightest.
+  WIDE     The game's own 512x256, shown dot for dot on 512x256 or 512x384.
+  TALL     512x384: as WIDE, but every second line is shown twice.
+  NORMAL   512x256 stretched to 640x480. In a Shell, add no word for this.
+  HIGH     A true 640x480: finer edges, nothing stretched. Takes about 1.7
+           times the processor time of NORMAL.
+  800      The same at 800x600.
+  1024     The same at 1024x768. The game's lettering fits this one exactly.
+           For very fast machines.
+
+All of them use 16-bit colour. If a mode is missing, add it in Picasso96Mode.
+
+
+------------------------------------------------------------------ FRAME RATE
+
+In the game: Options, Video Setup, Frame Rate. Left and right change it.
+
+  25         As on the PlayStation.
+  30         Smoother on a 60 Hz screen.
+  UNCAPPED   As many as the Amiga can draw, up to one for every refresh.
+
+The race runs at the same speed in all three. Your choice is remembered.
+RATE in the icon, or 25, 30 or MAX in a Shell, overrides it.
+
+
+------------------------------------------------------------------------ KEYS
+
+  Cursor keys    steer, menus         Return        Start, skip the movies
+  X or Space     Cross                C             Circle
+  Z              Square               V             Triangle (back)
+  Q / W          L2 / R2              A / S         L1 / R1
+  Right Shift    Select               Esc           quit
+
+In a race: X accelerate, C fire, Z drop weapon, V change view, Q and W
+airbrakes, S hyperthrust, A rear view, Return pause.
+
+
+-------------------------------------------------------------------- CD32 PAD
+
+In port 2. In WinUAE, set that port to "CD32 pad" under Game ports.
+
+  Red       Cross      accelerate     Green     Square     drop weapon
+  Blue      Circle     fire           Yellow    Triangle   change view
+  Side buttons         L2 and R2, the left and right airbrake
+  Play, tapped         Start, pause
+  Play, held           R1, hyperthrust. With left side button: L1, rear view
+
+In the menus red selects, yellow goes back and Play is Start. A plain joystick
+works too: fire is Cross, a second button is Circle.
+
+
+----------------------------------------------------------------- TWO PLAYERS
+
+Set one of these, then pick "two player game" in the menu.
+
+  TWO      Player 1 on the keyboard, player 2 on the pad in port 2.
+  PADS     Player 1 on the pad in port 2, player 2 on a pad in port 1, in
+           place of the mouse.
+
+With either, player 2 can also use the numeric keypad:
+
+  8 4 6 and 2 or 5   steer, menus       0         Cross
+  .                  Square             Enter     Circle
+  -                  Triangle (back)    +         Start
+  7 / 9              L1 / R1            1 / 3     L2 / R2
+
+
+---------------------------------------------------------------------- SAVING
+
+Use the game's own Options, Load / Save. It writes a memory card file,
+W3-card1.mcd, next to W3 and loads it by itself the next time. It is a normal
+128 KB PlayStation card image, so emulators can read it too. A second one,
+W3-card2.mcd, fills slot 2. TEST leaves both alone.
+
+
+----------------------------------------------------------------------- SOUND
+
+W3 mixes the sound itself and sends AHI one stereo stream, so two channels on
+Unit 0 are enough. The music is read from the disc image as you play.
+
+AMIGUS plays the effects on an AmiGUS card's own voices instead. It needs
+amigus.library, and there is no reverb in this mode.
+
+
+----------------------------------------------------------------------- SPEED
+
+When the Amiga falls behind, W3 leaves pictures out so that the race keeps its
+real speed. Below about 5 pictures a second the race slows down as well. A
+100 MHz 68060 is slower than that.
+
+In WinUAE with the JIT, look under CPU and FPU:
+
+  Cache size       16 MB. With 8 MB W3 runs at less than half the speed.
+  Memory access    Direct
+  No flags         ticked
+
+
+---------------------------------------------------------------------- TESTED
+
+On WinUAE with an RTG screen and AHI: starting from the icon, races in NORMAL,
+LOW and HIGH, the menus and a CD32 pad. In simpler emulation only: a whole
+race, all the game modes, saving and loading, split screen. The AmiGUS mode
+was tried on a make-believe card. Nothing has been run on a real Amiga yet.
+
+
+--------------------------------------------------------------------- CREDITS
+
+THE AMIGA VERSION
+  Silverstreak       idea, direction, testing
+  Claude             programming (Claude is Anthropic's AI model)
+
+THE RECOMPILER
+  psxrecomp by Matthew Stan turned the game's code into C, and its runtime was
+  the reference for the PlayStation hardware.
+    https://github.com/mstan/psxrecomp
+  The set-up for this game came from Wipeout 3 Special Edition Recompiled.
+    https://github.com/mstan/Wipeout-3-Special-Edition-Recomp
+    https://github.com/TechnicallyComputers/Wipeout-3-Special-Edition-Recomp
+
+THE GAME
+  Developed by Psygnosis, Leeds, and published by Sony Computer Entertainment
+  Europe in 2000. Design with The Designers Republic. Music by Sasha,
+  The Chemical Brothers, Orbital, Propellerheads, Paul Van Dyk, Underworld
+  and MKL.
+
+
+------------------------------------------------------ COPYRIGHT AND LICENCES
+
+WipEout 3 Special Edition, its code, graphics, lettering, sound and movies are
+copyright 1999-2000 Psygnosis Ltd. and Sony Computer Entertainment Europe, now
+Sony Interactive Entertainment. The music is copyright its artists and labels.
+WipEout, Psygnosis and PlayStation are trademarks of their owners.
+
+The game's code inside W3, and the lettering on the icons, belong to them too.
+No disc image is included: you need your own copy of the game.
+
+psxrecomp is Copyright (c) 2026 Matthew Stan, under the PolyForm Noncommercial
+License 1.0.0. The terms are in LICENSE-psxrecomp, and at
+  https://polyformproject.org/licenses/noncommercial/1.0.0
+W3 is built with its output, so it may not be used commercially.
+
+W3 was compiled with GCC and contains parts of its support library, under the
+GCC Runtime Library Exception. AHI, Picasso96, CyberGraphX and amigus.library
+are not included and belong to their authors.
+
+This is an unofficial hobby project. It isn't made, approved or supported by
+Sony, The Designers Republic, Matthew Stan or Anthropic. It comes with no
+warranty of any kind.

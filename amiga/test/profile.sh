@@ -1,0 +1,3 @@
+# profile.sh NAME [extra gcc flags] [lines]: from ../game, after build_game.sh all: where a race spends its instructions on a 68k
+A=$(realpath "$(dirname "$0")/.."); F="-DCARD_SIM -O2 -fno-strict-aliasing -w -DSIM_TIME -I$A/src -Ilean3 $2"; S="$A/test/boot.c $A/test/cardsim.c $A/test/profile.c"; for f in rt hle smooth bios card cd mdec sio spu disc music gpu gte; do S="$S $A/src/$f.c"; done
+m68k-linux-gnu-gcc -m68040 -Wa,--register-prefix-optional -fomit-frame-pointer -static $F $S $A/src/*68.S o683/lean_*.o -o boot_$1 -lm 2>&1 | grep -E 'error|undefined'; PROF=$1.txt bash $A/test/race.sh ./boot_$1 ${VB:-4300} outx 9999 ",2300:cross" qemu-m68k 2>&1 | grep -E 'END|hash|idle'; python3 $A/test/profile.py boot_$1 $1.txt ${3:-16}

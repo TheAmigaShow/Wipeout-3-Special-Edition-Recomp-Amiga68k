@@ -1,0 +1,27 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _GfxBase
+##bias 228
+WaitBlit()()
+##bias 270
+WaitTOF()()
+##bias 456
+OwnBlitter()()
+##bias 462
+DisownBlitter()()
+##bias 588
+ScrollVPort(vp)(a0)
+##bias 792
+GetVPModeID(vp)(a0)
+##bias 798
+ModeNotAvailable(modeID)(d0)
+##bias 882
+LoadRGB32(vp,table)(a0/a1)
+##bias 918
+AllocBitMap(sizex,sizey,depth,flags,friend_bitmap)(d0/d1/d2/d3/a0)
+##bias 924
+FreeBitMap(bm)(a0)
+##bias 960
+GetBitMapAttr(bm,attrnum)(a0,d1)
+##bias 1050
+BestModeIDA(tags)(a0)
+##end

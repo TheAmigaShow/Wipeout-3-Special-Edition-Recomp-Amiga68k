@@ -1,0 +1,67 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _SysBase
+##bias 132
+Forbid()()
+##bias 138
+Permit()()
+##bias 168
+AddIntServer(intNumber,interrupt)(d0/a1)
+##bias 174
+RemIntServer(intNumber,interrupt)(d0/a1)
+##bias 198
+AllocMem(byteSize,requirements)(d0/d1)
+##bias 210
+FreeMem(memoryBlock,byteSize)(a1,d0)
+##bias 294
+FindTask(name)(a1)
+##bias 300
+SetTaskPri(task,priority)(a1,d0)
+##bias 306
+SetSignal(newSignals,signalSet)(d0/d1)
+##bias 318
+Wait(signalSet)(d0)
+##bias 324
+Signal(task,signalSet)(a1,d0)
+##bias 330
+AllocSignal(signalNum)(d0)
+##bias 336
+FreeSignal(signalNum)(d0)
+##bias 372
+GetMsg(port)(a0)
+##bias 378
+ReplyMsg(message)(a1)
+##bias 384
+WaitPort(port)(a0)
+##bias 414
+CloseLibrary(library)(a1)
+##bias 444
+OpenDevice(devName,unit,ioRequest,flags)(a0,d0/a1,d1)
+##bias 450
+CloseDevice(ioRequest)(a1)
+##bias 456
+DoIO(ioRequest)(a1)
+##bias 462
+SendIO(ioRequest)(a1)
+##bias 468
+CheckIO(ioRequest)(a1)
+##bias 474
+WaitIO(ioRequest)(a1)
+##bias 480
+AbortIO(ioRequest)(a1)
+##bias 552
+OpenLibrary(libName,version)(a1,d0)
+##bias 636
+CacheClearU()()
+##bias 654
+CreateIORequest(port,size)(a0,d0)
+##bias 660
+DeleteIORequest(iorequest)(a0)
+##bias 666
+CreateMsgPort()()
+##bias 672
+DeleteMsgPort(port)(a0)
+##bias 684
+AllocVec(byteSize,requirements)(d0/d1)
+##bias 690
+FreeVec(memoryBlock)(a1)
+##end

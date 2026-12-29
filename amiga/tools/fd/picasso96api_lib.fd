@@ -1,0 +1,13 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _P96Base
+##bias 42
+p96GetBitMapAttr(BitMap,Attribute)(a0,d0)
+##bias 48
+p96LockBitMap(BitMap,Buffer,Size)(a0,a1,d0)
+##bias 54
+p96UnlockBitMap(BitMap,Lock)(a0,d0)
+##bias 60
+p96BestModeIDTagList(Tags)(a0)
+##bias 84
+p96GetModeIDAttr(Mode,Attribute)(d0,d1)
+##end

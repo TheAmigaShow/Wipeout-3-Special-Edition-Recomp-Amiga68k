@@ -1,0 +1,25 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _AHIBase
+##bias 42
+AHI_AllocAudioA(tagList)(a1)
+##bias 48
+AHI_FreeAudio(AudioCtrl)(a2)
+##bias 60
+AHI_ControlAudioA(AudioCtrl,tagList)(a2,a1)
+##bias 66
+AHI_SetVol(Channel,Volume,Pan,AudioCtrl,Flags)(d0,d1,d2,a2,d3)
+##bias 72
+AHI_SetFreq(Channel,Freq,AudioCtrl,Flags)(d0,d1,a2,d2)
+##bias 78
+AHI_SetSound(Channel,Sound,Offset,Length,AudioCtrl,Flags)(d0,d1,d2,d3,a2,d4)
+##bias 90
+AHI_LoadSound(Sound,Type,Info,AudioCtrl)(d0,d1,a0,a2)
+##bias 96
+AHI_UnloadSound(Sound,Audioctrl)(d0,a2)
+##bias 120
+AHI_AllocAudioRequestA(tagList)(a0)
+##bias 126
+AHI_AudioRequestA(Requester,tagList)(a0,a1)
+##bias 132
+AHI_FreeAudioRequest(Requester)(a0)
+##end

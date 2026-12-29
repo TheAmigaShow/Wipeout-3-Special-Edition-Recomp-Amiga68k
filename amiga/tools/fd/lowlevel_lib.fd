@@ -1,0 +1,5 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _LowLevelBase
+##bias 30
+ReadJoyPort(portNumber)(d0)
+##end

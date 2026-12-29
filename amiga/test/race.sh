@@ -1,0 +1,2 @@
+# race.sh BIN VBLANKS OUTDIR EVERY [extra PAD]: from ../game: walks through the menus into a race and writes a picture every so many blanks
+mkdir -p "$3"; EVERY=$4 PAD="300:start,320:,400:start,420:,500:start,520:,750:cross,760:,900:cross,910:,1000:start,1010:,1150:cross,1160:,1300:cross,1310:,1450:cross,1460:,1600:cross,1610:,1750:cross,1760:$5" timeout 580 $6 $1 SCES_028.45 $2 $3 "${DISC:?set DISC to the .cue}"

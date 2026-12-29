@@ -1,0 +1,4 @@
+#define PS_INIT 0x80010834u
+#define PS_FRAME 0x80010AE0u
+#define PS_LOAD 0x80010000u
+#define PS_SIZE 0x2000u

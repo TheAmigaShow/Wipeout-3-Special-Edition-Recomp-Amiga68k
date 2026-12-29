@@ -1,0 +1,17 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _CyberGfxBase
+##bias 54
+IsCyberModeID(displayID)(d0)
+##bias 60
+BestCModeIDTagList(BestModeIDTags)(a0)
+##bias 96
+GetCyberMapAttr(CyberGfxBitmap,CyberAttrTag)(a0,d0)
+##bias 102
+GetCyberIDAttr(CyberIDAttr,CyberDisplayModeID)(d0,d1)
+##bias 126
+WritePixelArray(srcRect,SrcX,SrcY,SrcMod,RastPort,DestX,DestY,SizeX,SizeY,SrcFormat)(a0,d0,d1,d2,a1,d3,d4,d5,d6,d7)
+##bias 168
+LockBitMapTagList(BitMap,TagList)(a0,a1)
+##bias 174
+UnLockBitMap(Handle)(a0)
+##end

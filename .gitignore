@@ -73,3 +73,17 @@ starvation_dump.jsonl
 /*.png
 !/catalog_identity.json
 !/disc_probe.json
+
+# Amiga port (amiga/): these hold the game's own code or data and must never be committed
+/game/
+/amiga/build/
+/amiga/out/
+/amiga/testexe/gen/
+/amiga/testexe/TEST.EXE
+/amiga/testexe/test.elf
+/amiga/bench060/cpu/
+/amiga/bench060/sim060
+*.info
+*.raw
+vram*
+W3-settings.txt

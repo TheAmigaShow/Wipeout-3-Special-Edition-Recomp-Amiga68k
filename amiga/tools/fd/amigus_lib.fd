@@ -1,0 +1,9 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _AmiGUSBase
+##bias 30
+AmiGUS_FindCard(card)(a0)
+##bias 36
+AmiGUS_ReserveCard(card,which,owner)(a0,d0,d1)
+##bias 42
+AmiGUS_FreeCard(card,which,owner)(a0,d0,d1)
+##end

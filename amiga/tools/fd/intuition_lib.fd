@@ -1,0 +1,25 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _IntuitionBase
+##bias 60
+ClearPointer(window)(a0)
+##bias 66
+CloseScreen(screen)(a0)
+##bias 72
+CloseWindow(window)(a0)
+##bias 252
+ScreenToFront(screen)(a0)
+##bias 270
+SetPointer(window,pointer,height,width,xOffset,yOffset)(a0/a1,d0/d1/d2/d3)
+##bias 450
+ActivateWindow(window)(a0)
+##bias 606
+OpenWindowTagList(newWindow,tagList)(a0/a1)
+##bias 612
+OpenScreenTagList(newScreen,tagList)(a0/a1)
+##bias 768
+AllocScreenBuffer(sc,bm,flags)(a0/a1,d0)
+##bias 774
+FreeScreenBuffer(sc,sb)(a0/a1)
+##bias 780
+ChangeScreenBuffer(sc,sb)(a0/a1)
+##end

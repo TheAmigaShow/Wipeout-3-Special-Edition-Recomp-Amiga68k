@@ -1,0 +1,9 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _IconBase
+##bias 78
+GetDiskObject(name)(a0)
+##bias 90
+FreeDiskObject(diskobj)(a0)
+##bias 96
+FindToolType(toolTypeArray,typeName)(a0/a1)
+##end

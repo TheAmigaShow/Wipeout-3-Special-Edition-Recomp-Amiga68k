@@ -1,0 +1,41 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _DOSBase
+##bias 30
+Open(name,accessMode)(d1/d2)
+##bias 36
+Close(file)(d1)
+##bias 42
+Read(file,buffer,length)(d1/d2/d3)
+##bias 48
+Write(file,buffer,length)(d1/d2/d3)
+##bias 60
+Output()()
+##bias 66
+Seek(file,position,offset)(d1/d2/d3)
+##bias 72
+DeleteFile(name)(d1)
+##bias 78
+Rename(oldName,newName)(d1/d2)
+##bias 84
+Lock(name,type)(d1/d2)
+##bias 90
+UnLock(lock)(d1)
+##bias 102
+Examine(lock,fileInfoBlock)(d1/d2)
+##bias 108
+ExNext(lock,fileInfoBlock)(d1/d2)
+##bias 126
+CurrentDir(lock)(d1)
+##bias 192
+DateStamp(date)(d1)
+##bias 198
+Delay(timeout)(d1)
+##bias 300
+SelectOutput(fh)(d1)
+##bias 498
+CreateNewProc(tags)(d1)
+##bias 534
+GetArgStr()()
+##bias 948
+PutStr(str)(d1)
+##end

@@ -1,0 +1,5 @@
+* the calls W3 makes in this library: offset, name, registers
+##base _TimerBase
+##bias 60
+ReadEClock(dest)(a0)
+##end
