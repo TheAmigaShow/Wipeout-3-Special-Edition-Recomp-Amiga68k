@@ -74,9 +74,36 @@ Memory card, second pad and split screen work too, from a real disc image.
 
 ## Screens
 
-`W3 HIGH`, `800` and `1024` give the picture area a memory of its own (`gpu_high`, `gpu_hw`, `gpu_hh` in `src/gpu.c`): commands that draw there are enlarged from 512x256 as they are carried out, triangles to a sixteenth of a pixel, lettering by whole numbers of pixels and line by line (`letter()`, `setline()`), other flat graphics averaged by coverage; the game's own reads of the picture are answered from it. The test programs take `HIGH=640`, `800` or `1024`.
+`W3 HIGH`, `800` and `1024` give the picture area a memory of its own (`gpu_high`, `gpu_hw`, `gpu_hh` in `src/gpu.c`): commands that draw there are enlarged from 512x256 as they are carried out, triangles to a sixteenth of a pixel, lettering by whole numbers of pixels and line by line (`letter()`, `setline()`), other flat graphics averaged by coverage; the game's own reads of the picture are answered from it. That memory is in the screen's own 16-bit format (R5G6B5 in either byte order, `gpu_bytes()`), so showing it is a plain copy; `native()` and `ps1()` convert single pixels. Lettering, signs and dials are worked out once, as runs of pixels, and kept (`Piece`, `oldpiece()`, `play()`). The test programs take `HIGH=640`, `800` or `1024`.
 
 `W3 LOW` draws 320x256 inside the game (`gpu_narrow`: everything the game puts in a 512-wide picture is squeezed to 5/8 as it is drawn, with upright lettering averaged by coverage). `W3 WIDE` shows 512x256 pixel for pixel, `W3 TALL` doubles every second line to 384. All screens are 16-bit (5-6-5 first, then 15-bit); anything else is refused.
+
+## AGA
+
+`W3 AGA` (and `W3` without a graphics card) draws as `LOW` does and shows that on the Amiga's own chips, from `ami/aga.h`:
+
+- `src/ham8.c` turns the 320x256 picture into a byte a pixel. Up to 256 colours are shown as they are, which covers the menus. Anything else becomes HAM8,
+  one HAM pixel for each of the game's. The 64 base colours come from the places where a picture changes abruptly, and are chosen anew about once a second
+  or when they stop fitting. On 500 race pictures it is 40 dB from the 15-bit original.
+- Mikael Kalms' `c2p1x1_8_c5_040` (`ami/c2p68.S`, public domain) writes the bitplanes: 80 KB of chip memory a picture. His RGB-triplet HAM8 routines need
+  a super-hires screen, 200 KB a picture and most of the chip bus, for a picture that came out no better here.
+- A small screen of our own takes the keyboard. What is shown is one of two copper lists, each with its own bitplanes and colours, so the two always
+  change together. A HAM8 screen from Intuition worked too, but AROS got its bitplane fetch wrong at times.
+
+In WinUAE with the JIT the conversion takes about 3 ms of a 10 ms picture.
+
+## The options menu
+
+`ami/menu.h`. It comes up if W3 is started from its icon or from a Shell without any words, on a screen of its own: 640x480 on the graphics card, in the
+mode that the game uses for `NORMAL`, or else 640x256 on the Amiga's chips, where each line is shown once instead of twice. AGA as the last choice opens it
+there as well. Everything is drawn with `RectFill()`, so that it works on any screen.
+
+- The lettering is the game's own. `tools/mkfont.py` cuts it out of the video memory that `make_game.sh` saves and writes `game/menufont.h`, which is
+  therefore not in this repository. The large letters are shown twice as wide. The small ones touch each other in the original, so the tool looks for the
+  lightest gaps that leave the right number of letters, and makes them a fifth wider. The font has no comma or apostrophe: those are made from the full stop.
+- `look_around()` asks for every screen mode, for AGA and for an AmiGUS. Whatever is missing is greyed out and can't be started.
+- `W3-settings.txt` has one line for each choice. `RATE` stays first, where earlier versions look for it. The frame rate in the game's own menu is the same.
+- `W3 GO`, or `MENU=OFF` in the icon, starts with what was chosen last. Other words or tooltypes then override that.
 
 ## AmiGUS
 
@@ -96,6 +123,15 @@ It hands bitfield instructions, divisions and branches on overflow to its interp
 with a table (`clz()` in `src/lean.h`), looks at the rotation matrix once when it changes instead of checking every sum (`gte_rot` in `src/gte.h`), and
 uses one division for all of a triangle's gradients in `HIGH`. That took about 150,000 interpreted instructions a picture down to 19,000: 6% faster, 13% in
 `HIGH`, and 2 to 4% faster on the simulated 68060. A race needs more translated code than an 8 MB JIT cache holds.
+
+It is also very slow at anything that makes it look after the X flag or fetch flags back from memory: a shift by a count in a register, any shift to the
+left, `ADDX`, `BTST`. GCC uses these in nearly every loop. `tools/shifts68.py` goes over GCC's output (by way of `tools/cc68.sh`) and puts other
+instructions with the same result in their place: two shifts by a constant, `SWAP`, a rotation and a mask, an addition, an `AND` for a bit test. It
+leaves a shift alone if X is settled again before the next branch, since the JIT then ignores it. `tools/shifts68.py --test` tries every replacement it
+knows. The drawing loops in `src/gpu68.S` are written the same way, with few branches: each ends a block, and all registers go to memory and back there.
+
+Before and after these changes, which came with version 1.1, the same 500 pictures of a race were drawn in turn as fast as they would go, in WinUAE with
+the JIT: 72 and 108 a second in `HIGH`, 115 and 143 in `NORMAL`, 109 and 149 in `LOW`. On the simulated 68060 `HIGH` takes 10% less time.
 
 ## Icons
 

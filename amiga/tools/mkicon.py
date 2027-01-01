@@ -90,5 +90,5 @@ if __name__ == '__main__':
     big = word(letters(p, 'wo3se'), 2, 2, 4, 3); small = word(letters(p, 'readme', 3), 1, 1, 4, 3)
     save = lambda n, b: open(out + '/' + n + '.info', 'wb').write(b)
     save('WO3SE', icon(big, DRAWER, window=(40, 40, 400, 150)))
-    save('W3', icon(big, TOOL, stack=32768, pos=(24, 12), types=['SCREEN=HIGH', '(SCREEN=LOW, WIDE, TALL, HIGH, 800 or 1024)', '(RATE=25, 30 or MAX)', '(PLAYERS=TWO or PADS)', '(SOUND=AMIGUS)', '(TEST)']))
+    save('W3', icon(big, TOOL, stack=32768, pos=(24, 12), types=['(MENU=OFF)', '(SCREEN=LOW, WIDE, TALL, NORMAL, HIGH, 800, 1024 or AGA)', '(RATE=25, 30 or MAX)', '(PLAYERS=TWO or PADS)', '(SOUND=AMIGUS)', '(TEST)']))
     save('ReadMe', icon(small, PROJECT, tool='SYS:Utilities/MultiView', pos=(216, 21)))

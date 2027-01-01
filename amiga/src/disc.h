@@ -9,7 +9,7 @@ int disc_raw(uint32_t lba, uint8_t *raw);       /* a data sector from the image,
 int disc_find(const char *name, uint32_t *lba, uint32_t *size);     /* a file in the image's root folder */
 extern char disc_err[160];
 /* the host's files */
-void *hf_open(const char *name); long hf_read(void *f, uint32_t pos, void *buf, long n); uint32_t hf_size(void *f); void hf_close(void *f); int hf_save(const char *name, const void *b, long n);
+void disc_close(void); void *hf_open(const char *name); long hf_read(void *f, uint32_t pos, void *buf, long n); uint32_t hf_size(void *f); void hf_close(void *f); int hf_save(const char *name, const void *b, long n);
 
 /* --- CD sound: the game's side */
 void music_init(void); void music_play(uint32_t lba); void music_stop(void);

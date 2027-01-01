@@ -42,7 +42,7 @@ static void present(void)
     int dx, dy, dw, dh, x, y, last = -1; uint8_t *base = (uint8_t *)VMEM + back * 0x100000; UWORD *l = (UWORD *)line; back ^= 1; gpu_display(&dx, &dy, &dw, &dh); if (dw > 1024) dw = 1024; if (dh > 1024) dh = 1024;
     if (dw != mapw) { for (x = 0; x < AW; x++) xmap[x] = x * dw / AW; mapw = dw; }
     for (y = 0; y < AH; y++, base += AW * 2) { int sy = y * dh / AH;
-        if (sy != last) { const UWORD *v = gpu_pic(dy + sy) + dx; last = sy; if (dw == AW && AH == dh) { blit_plain(v, (ULONG *)base, conv + 32768, AW >> 3); continue; } if (dw == 512 && AW == 640 && dx <= 512) { if (y + 1 < AH && (y + 1) * dh / AH == sy && !(y + 2 < AH && (y + 2) * dh / AH == sy)) { blit_512_640_2(v, (ULONG *)base, (ULONG *)(base + AW * 2), conv + 32768); y++; base += AW * 2; } else blit_512_640_2(v, (ULONG *)base, line, conv + 32768); continue; } else for (x = 0; x < AW; x++) l[x] = conv[v[xmap[x]] ^ 0x8000]; }
+        if (sy != last) { const UWORD *v = gpu_pic(dy + sy) + dx; last = sy; if (gpu_native()) { blit_copy((const ULONG *)v, (ULONG *)base, AW >> 4); continue; } if (dw == AW && AH == dh) { blit_plain(v, (ULONG *)base, conv + 32768, AW >> 3); continue; } if (dw == 512 && AW == 640 && dx <= 512) { if (y + 1 < AH && (y + 1) * dh / AH == sy && !(y + 2 < AH && (y + 2) * dh / AH == sy)) { blit_512_640_2(v, (ULONG *)base, (ULONG *)(base + AW * 2), conv + 32768); y++; base += AW * 2; } else blit_512_640_2(v, (ULONG *)base, line, conv + 32768); continue; } else for (x = 0; x < AW; x++) l[x] = conv[v[xmap[x]] ^ 0x8000]; }
         blit_copy(line, (ULONG *)base, AW >> 4); }
 }
 static uint32_t f0, t0; static ULONG lastf = ~0UL;
@@ -74,6 +74,10 @@ void start_c(void)
 #ifdef HIGH             /* X='-DRATE=0 -DHIGH': draw at the size of the screen */
     gpu_high = 1; gpu_hw = AW; gpu_hh = AH;
 #endif
-    gpu_init(); music_init(); ps_load(h[6], b + 2048, n - 2048); cpu.gpr[28] = h[5]; cpu.gpr[29] = cpu.gpr[30] = h[12]; cpu.gpr[31] = 0x0000FFD0u; ps_run(&cpu, h[4], 0x0000FFD0u); say("the game returned\n"); sh(S_STOP, 0, 0, 0, 0);
+    gpu_init();
+#ifdef SWAPPED            /* X=-DSWAPPED: a screen with its bytes exchanged, as on WinUAE */
+    gpu_bytes(1);
+#endif
+ music_init(); ps_load(h[6], b + 2048, n - 2048); cpu.gpr[28] = h[5]; cpu.gpr[29] = cpu.gpr[30] = h[12]; cpu.gpr[31] = 0x0000FFD0u; ps_run(&cpu, h[4], 0x0000FFD0u); say("the game returned\n"); sh(S_STOP, 0, 0, 0, 0);
 }
 __asm__(".text\n.globl _start\n_start:\n\tjsr start_c\n1:\tbra 1b\n");

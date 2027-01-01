@@ -1124,4 +1124,37 @@ static inline BPTR SelectOutput(BPTR fh)
   return (BPTR)_d0;
 }
 
+static inline void SetAPen(struct RastPort * rp, ULONG pen)
+{
+  register unsigned long _a1 __asm("a1") = (unsigned long)(rp);
+  register unsigned long _d0 __asm("d0") = (unsigned long)(pen);
+  __asm volatile ("move.l %%a6,-(%%sp)\n\tmove.l %[b],%%a6\n\tjsr -342(%%a6)\n\tmove.l (%%sp)+,%%a6"
+    : "+r"(_a1), "+r"(_d0)
+    : [b] "r"(GfxBase)
+    : "d1", "a0", "fp0", "fp1", "cc", "memory");
+}
+
+static inline void SetDrMd(struct RastPort * rp, ULONG m)
+{
+  register unsigned long _a1 __asm("a1") = (unsigned long)(rp);
+  register unsigned long _d0 __asm("d0") = (unsigned long)(m);
+  __asm volatile ("move.l %%a6,-(%%sp)\n\tmove.l %[b],%%a6\n\tjsr -354(%%a6)\n\tmove.l (%%sp)+,%%a6"
+    : "+r"(_a1), "+r"(_d0)
+    : [b] "r"(GfxBase)
+    : "d1", "a0", "fp0", "fp1", "cc", "memory");
+}
+
+static inline void RectFill(struct RastPort * rp, LONG x0, LONG y0, LONG x1, LONG y1)
+{
+  register unsigned long _a1 __asm("a1") = (unsigned long)(rp);
+  register unsigned long _d0 __asm("d0") = (unsigned long)(x0);
+  register unsigned long _d1 __asm("d1") = (unsigned long)(y0);
+  register unsigned long _d2 __asm("d2") = (unsigned long)(x1);
+  register unsigned long _d3 __asm("d3") = (unsigned long)(y1);
+  __asm volatile ("move.l %%a6,-(%%sp)\n\tmove.l %[b],%%a6\n\tjsr -306(%%a6)\n\tmove.l (%%sp)+,%%a6"
+    : "+r"(_a1), "+r"(_d0), "+r"(_d1), "+r"(_d2), "+r"(_d3)
+    : [b] "r"(GfxBase)
+    : "a0", "fp0", "fp1", "cc", "memory");
+}
+
 #endif

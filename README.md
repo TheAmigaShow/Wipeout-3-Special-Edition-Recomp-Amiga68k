@@ -1,7 +1,8 @@
 # Wipeout 3 Special Edition  Recompiled
 
-> **This fork adds an Amiga port**, for PiStorms and other very fast 68k Amigas with a graphics card, by Silverstreak and Claude. Everything about it,
-> building it from your own disc included, is in **[amiga/README.md](amiga/README.md)**. The rest of this page is the original project's.
+> **This fork adds an Amiga port, now at version 1.1**, by Silverstreak and Claude. It is for PiStorms and other very fast 68k Amigas, with a graphics
+> card or the AGA chipset. New in 1.1: an options menu, the AGA version and faster drawing. Everything about it, building it from your own disc included, is
+> in **[amiga/README.md](amiga/README.md)**. The rest of this page is the original project's.
 
 <!-- retcomm-readme-metrics -->
 [![GitHub downloads (all assets, all releases)](https://img.shields.io/github/downloads/TechnicallyComputers/Wipeout-3-Special-Edition-Recomp/total)](https://github.com/TechnicallyComputers/Wipeout-3-Special-Edition-Recomp/releases)

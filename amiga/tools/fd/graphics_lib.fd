@@ -24,4 +24,26 @@ FreeBitMap(bm)(a0)
 GetBitMapAttr(bm,attrnum)(a0,d1)
 ##bias 1050
 BestModeIDA(tags)(a0)
+##bias 54
+TextLength(rp,string,count)(a1/a0/d0)
+##bias 60
+Text(rp,string,count)(a1/a0/d0)
+##bias 66
+SetFont(rp,textFont)(a1/a0)
+##bias 72
+OpenFont(textAttr)(a0)
+##bias 240
+Move(rp,x,y)(a1,d0/d1)
+##bias 246
+Draw(rp,x,y)(a1,d0/d1)
+##bias 306
+RectFill(rp,xMin,yMin,xMax,yMax)(a1,d0/d1/d2/d3)
+##bias 324
+WritePixel(rp,x,y)(a1,d0/d1)
+##bias 342
+SetAPen(rp,pen)(a1,d0)
+##bias 348
+SetBPen(rp,pen)(a1,d0)
+##bias 354
+SetDrMd(rp,drawMode)(a1,d0)
 ##end

@@ -37,6 +37,7 @@ int disc_cue(const char *name)
     if (!ntrk) return bad("The CUE file has no tracks"); for (i = 1; i <= ntrk; i++) if (trk[i].lba == 0xFFFFFFFF) return bad("A track in the CUE has no INDEX 01");
     if (trk[1].audio || !(bin = hf_open(trk[1].file))) return bad("The first track must be the game's data"); return 1;
 }
+void disc_close(void) { hf_close(bin); bin = 0; }
 int disc_raw(uint32_t l, uint8_t *raw)
 {   /* reads ahead 27 sectors at a time */
     static uint8_t *c; static uint32_t lo = 1, hi; const uint8_t *s; int i; if (!bin || l >= trk[1].end) return 0; if (!c) c = host_alloc(27 * 2352);

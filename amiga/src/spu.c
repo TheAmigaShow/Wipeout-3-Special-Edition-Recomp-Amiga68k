@@ -86,11 +86,13 @@ static void apply(void)
 static void unpack(Voice *v, uint32_t at)
 {
     static const int8_t f0[16] = { 0, 60, 115, 98, 122 }, f1[16] = { 0, 0, -52, -55, -60 };
+    static int16_t steps[13][16]; const int16_t *q;     /* each of the 16 values there are, for each loudness */
     const uint16_t *s = ram + at; int16_t *d = v->buf; int32_t a = v->h1, b = v->h2, k0, k1; int sh, i = *s++;
-    sh = i & 15; if (sh > 12) sh = 12; k0 = f0[i >> 4 & 15]; k1 = f1[i >> 4 & 15];
+    if (!steps[12][1]) { int j; for (sh = 0; sh < 13; sh++) for (j = 0; j < 16; j++) steps[sh][j] = (int16_t)(j << 12) >> sh; }
+    sh = i & 15; if (sh > 12) sh = 12; q = steps[sh]; k0 = f0[i >> 4 & 15]; k1 = f1[i >> 4 & 15];
     d[0] = d[28]; d[1] = d[29]; d[2] = d[30]; d += 3;
-#define ONE(x) { int32_t t = ((int32_t)(x) >> sh) + ((a * k0 + b * k1 + 32) >> 6); if (t != (int16_t)t) t = t < 0 ? -32768 : 32767; b = a; *d++ = a = t; }
-    for (i = 7; i; i--) { int32_t w = *s++; ONE((int16_t)(w << 12)) ONE((int16_t)(w << 8 & 0xF000)) ONE((int16_t)(w << 4 & 0xF000)) ONE((int16_t)(w & 0xF000)) }
+#define ONE(x) { int32_t t = q[x] + ((a * k0 + b * k1 + 32) >> 6); if (t != (int16_t)t) t = t < 0 ? -32768 : 32767; b = a; *d++ = a = t; }
+    for (i = 7; i; i--) { int32_t w = *s++; ONE(w & 15) ONE(w >> 4 & 15) ONE(w >> 8 & 15) ONE(w >> 12 & 15) }
     v->h1 = a; v->h2 = b;
 }
 /* move on to the next 28 samples; 0 = the sound has finished. A voice nobody can hear is followed through its
@@ -183,6 +185,11 @@ static void reverb(const int32_t *in, int32_t *out, int steps)
     }
     rl = pl; rr = pr;
 }
+/* the finished mix: brought down to 16 bits, and the main volume. Shifting by a number known beforehand is a lot quicker on an emulated processor */
+AINL void finish_(const int32_t *d, const int32_t *e, int16_t *out, int32_t ml, int32_t mr, const int sh)
+{ while (d < e) { int32_t x = *d++ >> sh; x = sat(x); *out++ = (int16_t)x * (int16_t)ml >> 15; x = *d++ >> sh; x = sat(x); *out++ = (int16_t)x * (int16_t)mr >> 15; } }
+AINL void bring_(int32_t *w, int32_t *d, const int32_t *e, const int sh) { while (d < e) { int32_t x = *w >> sh; *w++ = x; *d = (*d >> sh) + x; d++; } }
+#define WITH(f, sh) switch (sh) { case 15: f(15); break; case 14: f(14); break; case 13: f(13); break; case 12: f(12); break; case 0: f(0); break; default: f(sh); }
 void spu_render(int16_t *out, int n, const int16_t *cd)
 {
     static int32_t dry[SPU_MAX * 2], wet[SPU_MAX * 2]; static int idle; uint32_t eon; int i, c, any = 0, sh, rev; int32_t ml, mr, vl = 0, vr = 0, *e = dry + 2 * n, *d;
@@ -198,7 +205,10 @@ void spu_render(int16_t *out, int n, const int16_t *cd)
     spu_voices = any;
     if (vl | vr) { vl >>= down - 15; vr >>= down - 15; for (d = rev && c & 4 ? wet : dry, e = d + 2 * n; d < e; ) { *d++ += (int16_t)*cd++ * (int16_t)vl; *d++ += (int16_t)*cd++ * (int16_t)vr; } }
     ml = mlev[0]; mr = mlev[1];
-    if (rev) { for (i = 0; i < 2 * n; i++) { wet[i] >>= sh; dry[i] = (dry[i] >> sh) + wet[i]; } reverb(wet, dry, n >> 1); sh = 0; }
-    for (d = dry, e = d + 2 * n; d < e; ) { int32_t x = *d++ >> sh; x = sat(x); *out++ = (int16_t)x * (int16_t)ml >> 15; x = *d++ >> sh; x = sat(x); *out++ = (int16_t)x * (int16_t)mr >> 15; }
+    if (rev) { 
+#define BRING(k) bring_(wet, dry, dry + 2 * n, k)
+        WITH(BRING, sh) reverb(wet, dry, n >> 1); sh = 0; }
+#define FINISH(k) finish_(dry, dry + 2 * n, out, ml, mr, k)
+    WITH(FINISH, sh)
 }
 #include "spu_card.inc"
